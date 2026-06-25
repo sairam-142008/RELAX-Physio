@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – RELAX Physiotherapy Centre</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sb-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+      <div>
+        <span class="sb-name">RELAX Physio</span>
+        <span class="sb-sub">Admin Portal</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sn-link active" data-page="dashboard"><i class="bi bi-grid-fill"></i> Dashboard</a>
+      <a href="#" class="sn-link d-flex align-items-center justify-content-between" data-page="appointments">
+        <span><i class="bi bi-calendar-check-fill"></i> Appointments</span>
+        <span class="badge bg-danger rounded-pill" id="pendingBadge" style="display:none; font-size:0.7rem;">0</span>
+      </a>
+      <a href="#" class="sn-link" data-page="patients"><i class="bi bi-people-fill"></i> Patients</a>
+      <a href="#" class="sn-link" data-page="therapies"><i class="bi bi-heart-pulse-fill"></i> Therapies</a>
+      <a href="#" class="sn-link" data-page="services"><i class="bi bi-activity"></i> Services</a>
+
+      <a href="#" class="sn-link" data-page="settings"><i class="bi bi-gear-fill"></i> Settings</a>
+      <a href="/" target="_blank" class="sn-link"><i class="bi bi-house-fill"></i> View Website</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sf-email"><i class="bi bi-person-circle"></i> <span id="adminEmailDisplay">Admin</span></div>
+      <button class="sf-logout" id="sidebarLogoutBtn" title="Sign out">
+        <i class="bi bi-box-arrow-right"></i> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- MAIN -->
+  <div class="admin-main" id="adminMain">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="topbar-toggle" id="sidebarToggle"><i class="bi bi-list"></i></button>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <span class="topbar-clinic">RELAX Physiotherapy Centre</span>
+        <a href="/" class="btn btn-sm btn-outline-primary" target="_blank" title="View Website"><i class="bi bi-globe"></i></a>
+        <button class="btn btn-sm btn-outline-danger" id="topbarLogoutBtn" title="Sign out">
+          <i class="bi bi-box-arrow-right"></i> <span class="d-none d-md-inline">Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-content" id="adminContent">
+
+      <!-- ── DASHBOARD PAGE ── -->
+      <div id="pageDashboard">
+        <div class="row g-4 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card sc-blue">
+              <div class="sc-body"><span class="sc-num" id="statTotal">—</span><span class="sc-label">Total Appointments</span></div>
+              <div class="sc-icon-wrap"><i class="bi bi-calendar-check-fill"></i></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card sc-green">
+              <div class="sc-body"><span class="sc-num" id="statApproved">—</span><span class="sc-label">Approved</span></div>
+              <div class="sc-icon-wrap"><i class="bi bi-check-circle-fill"></i></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card sc-yellow">
+              <div class="sc-body"><span class="sc-num" id="statPending">—</span><span class="sc-label">Pending</span></div>
+              <div class="sc-icon-wrap"><i class="bi bi-hourglass-split"></i></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card sc-red">
+              <div class="sc-body"><span class="sc-num" id="statRejected">—</span><span class="sc-label">Rejected</span></div>
+              <div class="sc-icon-wrap"><i class="bi bi-x-circle-fill"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="ac-header d-flex justify-content-between align-items-center">
+            <h5><i class="bi bi-clock-history me-2"></i>Recent Appointments</h5>
+            <button class="btn btn-sm btn-primary" onclick="switchPage('appointments')">View All</button>
+          </div>
+          <div class="ac-body">
+            <div class="table-responsive">
+              <table class="admin-table" id="recentTable">
+                <thead><tr><th>Patient</th><th>Treatment</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+                <tbody id="recentTbody"><tr><td colspan="5" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary"></div> Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── APPOINTMENTS PAGE ── -->
+      <div id="pageAppointments" style="display:none;">
+        <div class="admin-card">
+          <div class="ac-header">
+            <h5><i class="bi bi-calendar-check-fill me-2"></i>All Appointments</h5>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <input type="search" id="searchInput" class="form-control form-control-sm" placeholder="Search patient, treatment…" style="max-width:220px;" />
+              <input type="date" id="filterDate" class="form-control form-control-sm" style="max-width:170px;" />
+              <select id="filterStatus" class="form-select form-select-sm" style="max-width:150px;">
+                <option value="">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="completed">Completed</option>
+              </select>
+              <button class="btn btn-sm btn-outline-secondary" id="clearFilters"><i class="bi bi-x-lg"></i> Clear</button>
+              <button class="btn btn-sm btn-success" id="exportExcel"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+              <button class="btn btn-sm btn-danger" id="exportPdf"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+            </div>
+          </div>
+          <div class="ac-body">
+            <div class="table-responsive">
+              <table class="admin-table" id="appointmentsTable">
+                <thead>
+                  <tr>
+                    <th>#</th><th>Patient</th><th>Phone</th><th>Age/Gender</th>
+                    <th>Treatment</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="appointmentsTbody">
+                  <tr><td colspan="9" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary"></div> Loading…</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="paginationWrap" class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+              <span id="paginationInfo" class="text-muted small"></span>
+              <div id="paginationBtns" class="d-flex gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SETTINGS PAGE ── -->
+      <div id="pageSettings" style="display:none;">
+        <div class="admin-card">
+          <div class="ac-header">
+            <h5><i class="bi bi-gear-fill me-2"></i>Clinic Settings</h5>
+            <p class="text-muted small mb-0 mt-1">Update the contact information, address, and map displayed on the public website.</p>
+          </div>
+          <div class="ac-body p-4">
+            <form id="settingsForm">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label class="form-label">Primary Phone Number</label>
+                  <input type="text" class="form-control" id="setPrimaryPhone" placeholder="e.g., 9032116391" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Secondary Phone Number</label>
+                  <input type="text" class="form-control" id="setSecondaryPhone" placeholder="e.g., 9966056768" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">WhatsApp Number (with country code, no +)</label>
+                  <input type="text" class="form-control" id="setWhatsappNumber" placeholder="e.g., 919032116391" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-control" id="setEmail" placeholder="e.g., marafiq907@gmail.com" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Address Line 1</label>
+                  <input type="text" class="form-control" id="setAddressLine1" placeholder="e.g., APHB Colony, Bhuvanagiri," required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Address Line 2</label>
+                  <input type="text" class="form-control" id="setAddressLine2" placeholder="e.g., Telangana 508116" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Instagram Profile URL</label>
+                  <input type="url" class="form-control" id="setInstagramUrl" placeholder="e.g., https://www.instagram.com/username" required />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Home Consultation Fee (₹)</label>
+                  <input type="number" class="form-control" id="setHomeConsultationFee" placeholder="e.g., 800" required />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Therapy Centre Fee (₹)</label>
+                  <input type="number" class="form-control" id="setTherapyCentreFee" placeholder="e.g., 400" required />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Massage Fee Range (₹)</label>
+                  <input type="text" class="form-control" id="setMassageFeeRange" placeholder="e.g., 500 - 2000" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Google Maps Embed URL</label>
+                  <textarea class="form-control" id="setMapUrl" rows="3" placeholder="e.g., https://maps.google.com/maps?q=..." required></textarea>
+                  <div class="form-text mt-2"><i class="bi bi-info-circle"></i> Go to Google Maps > Search Location > Share > Embed a map > Copy the URL inside the `src="..."` attribute.</div>
+                </div>
+
+                <!-- Doctors management -->
+                <div class="col-12 mt-4 pt-3 border-top">
+                  <h6 class="mb-3"><i class="bi bi-people-fill me-2"></i>Doctors Management</h6>
+                  <p class="text-muted small mb-3">Manage clinic doctors, their details, certifications, and tags displayed on the about page.</p>
+                  <div id="doctorsEditorContainer" class="d-flex flex-column gap-3">
+                    <!-- Dynamic doctor forms will be added here -->
+                  </div>
+                  <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addNewDoctorRow()"><i class="bi bi-plus-lg me-1"></i>Add Doctor</button>
+                </div>
+
+
+                
+                <div class="col-12 mt-4 pt-3 border-top">
+                  <h6 class="mb-3"><i class="bi bi-calendar2-week me-2"></i>Doctor Availability Schedule</h6>
+                  <p class="text-muted small mb-3">Set working hours for each day. Appointments outside these hours will be manually reviewed instead of auto-approved.</p>
+                  <div class="table-responsive">
+                    <table class="table table-bordered table-sm align-middle text-center" id="availabilityTable">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Day</th>
+                          <th>Working?</th>
+                          <th>Start Time</th>
+                          <th>End Time</th>
+                        </tr>
+                      </thead>
+                      <tbody id="availabilityTbody">
+                        <!-- Populated by JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="col-12 text-end mt-4 pt-3 border-top">
+                  <button type="submit" class="btn btn-primary px-4" id="saveSettingsBtn">
+                    <i class="bi bi-floppy-fill me-2"></i> Save Changes
+                  </button>
+                </div>
+              </div>
+            </form>
+            <!-- Language section at bottom of settings -->
+            <div class="mt-4 pt-3 border-top">
+              <h6><i class="bi bi-translate me-2"></i>Website Language</h6>
+              <p class="text-muted small">Change the language of the public-facing website.</p>
+              <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="en" onclick="applyLanguage('en')">🇬🇧 English</button>
+                <button class="lang-btn" data-lang="te" onclick="applyLanguage('te')">🇮🇳 తెలుగు</button>
+                <button class="lang-btn" data-lang="hi" onclick="applyLanguage('hi')">🇮🇳 हिन्दी</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── THERAPIES PAGE ── -->
+      <div id="pageTherapies" style="display:none;">
+        <div class="admin-card">
+          <div class="ac-header">
+            <h5><i class="bi bi-heart-pulse-fill me-2"></i>Therapies We Offer (Carousel Slider)</h5>
+            <p class="text-muted small mb-0 mt-1">Manage therapies/facilities shown in the carousel on the public website. You can upload new images or input image URLs.</p>
+          </div>
+          <div class="ac-body p-4">
+            <form id="therapiesForm">
+              <div id="therapiesEditorContainer" class="row g-3">
+                <!-- Dynamic therapy cards will be added here -->
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="addNewTherapyRow()"><i class="bi bi-plus-lg me-1"></i>Add Therapy</button>
+              </div>
+              <div class="text-end mt-4 pt-3 border-top">
+                <button type="submit" class="btn btn-primary px-4" id="saveTherapiesBtn">
+                  <i class="bi bi-floppy-fill me-2"></i> Save Therapies
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SERVICES PAGE ── -->
+      <div id="pageServices" style="display:none;">
+        <div class="admin-card">
+          <div class="ac-header">
+            <h5><i class="bi bi-activity me-2"></i>Services &amp; Pricing</h5>
+            <p class="text-muted small mb-0 mt-1">Manage the list of services and specific fees shown on the services page.</p>
+          </div>
+          <div class="ac-body p-4">
+            <form id="servicesForm">
+              <div id="servicesEditorContainer" class="row g-3">
+                <!-- Dynamic service cards will be added here -->
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="addNewServiceRow()"><i class="bi bi-plus-lg me-1"></i>Add Service</button>
+              </div>
+              <div class="text-end mt-4 pt-3 border-top">
+                <button type="submit" class="btn btn-primary px-4" id="saveServicesBtn">
+                  <i class="bi bi-floppy-fill me-2"></i> Save Services
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PATIENTS PAGE ── -->
+      <div id="pagePatients" style="display:none;">
+        <div class="admin-card">
+          <div class="ac-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <h5><i class="bi bi-people-fill me-2"></i>Patient Profiles</h5>
+              <small class="text-muted" id="patientCount">—</small>
+            </div>
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+              <input type="search" id="patientSearch" class="form-control form-control-sm" placeholder="Search patient…" style="max-width:200px;" oninput="onPatientSearch(this.value)"/>
+              <button class="btn btn-sm btn-primary" onclick="openNewPatientModal()"><i class="bi bi-plus-lg me-1"></i>Add Patient</button>
+            </div>
+          </div>
+          <div class="ac-body">
+            <div class="table-responsive">
+              <table class="admin-table" id="patientsTable">
+                <thead><tr><th>#</th><th>Patient</th><th>Phone</th><th>Age/Gender</th><th>Recovery</th><th>Added On</th><th>Actions</th></tr></thead>
+                <tbody id="patientsTbody"><tr><td colspan="7" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary"></div> Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ANALYTICS PAGE ── -->
+      <div id="pageAnalytics" style="display:none;">
+        <!-- Summary Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-2">
+            <div class="stat-card sc-blue">
+              <div class="sc-body"><span class="sc-num" id="anTotalAppts">—</span><span class="sc-label">Total Appts</span></div>
+              <div class="sc-icon-wrap"><i class="bi bi-calendar-check-fill"></i></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-2">
+            <div class="stat-card sc-green">
+              <div class="sc-body"><span class="sc-num" id="anCompleted">—</span><span class="sc-label">Completed</span></div>
+              <div class="sc-icon-wrap"><i class="bi bi-check-circle-fill"></i></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-2">
+            <div class="stat-card sc-yellow">
+              <div class="sc-body"><span class="sc-num" id="anTotalPatients">—</span><span class="sc-label">Patients</span></div>
+              <div class="sc-icon-wrap"><i class="bi bi-people-fill"></i></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-2">
+            <div class="stat-card" style="background:#f3e8ff;border-color:#ddd6fe;">
+              <div class="sc-body"><span class="sc-num" style="color:#7c3aed" id="anNewPatients">—</span><span class="sc-label">New This Month</span></div>
+              <div class="sc-icon-wrap"><i class="bi bi-person-plus-fill"></i></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-2">
+            <div class="stat-card sc-red">
+              <div class="sc-body"><span class="sc-num" id="anTodayAppts">—</span><span class="sc-label">Today</span></div>
+              <div class="sc-icon-wrap"><i class="bi bi-calendar-day-fill"></i></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-2">
+            <div class="stat-card" style="background:#d4f5e5;border-color:#a3e6c3;">
+              <div class="sc-body"><span class="sc-num" style="color:#059669" id="anAvgRecovery">—</span><span class="sc-label">Avg Recovery</span></div>
+              <div class="sc-icon-wrap"><i class="bi bi-graph-up-arrow"></i></div>
+            </div>
+          </div>
+        </div>
+        <!-- Charts Row 1 -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-8">
+            <div class="admin-card">
+              <div class="ac-header"><h5><i class="bi bi-bar-chart-fill me-2"></i>Monthly Appointments</h5></div>
+              <div class="ac-body p-3"><canvas id="chartMonthly" height="110"></canvas></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="admin-card">
+              <div class="ac-header"><h5><i class="bi bi-pie-chart-fill me-2"></i>Treatment Types</h5></div>
+              <div class="ac-body p-3"><canvas id="chartTreatments" height="200"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <!-- Charts Row 2 -->
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="admin-card">
+              <div class="ac-header"><h5><i class="bi bi-people-fill me-2"></i>Patient Growth</h5></div>
+              <div class="ac-body p-3"><canvas id="chartPatientGrowth" height="130"></canvas></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="admin-card">
+              <div class="ac-header"><h5><i class="bi bi-activity me-2"></i>Patient Recovery – Pain Levels</h5></div>
+              <div class="ac-body p-3"><canvas id="chartRecovery" height="130"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PRESCRIPTIONS PAGE ── -->
+      <div id="pagePrescriptions" style="display:none;">
+        <div class="admin-card">
+          <div class="ac-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5><i class="bi bi-prescription2 me-2"></i>Exercise Prescriptions</h5>
+            <button class="btn btn-sm btn-primary" onclick="openNewRxModal()"><i class="bi bi-plus-lg me-1"></i>New Prescription</button>
+          </div>
+          <div class="ac-body">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead><tr><th>#</th><th>Patient</th><th>Doctor</th><th>Exercises</th><th>Created</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="rxTbody"><tr><td colspan="7" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary"></div> Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </div><!-- /admin-main -->
+
+  <!-- APPOINTMENT DETAIL MODAL -->
+  <div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-person-lines-fill me-2"></i>Appointment Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="detailBody"></div>
+        <div class="modal-footer" id="detailFooter"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS UPDATE MODAL -->
+  <div class="modal fade" id="statusModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Update Status</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="statusApptId" />
+          <label class="form-label fw-semibold">New Status</label>
+          <select class="form-select" id="statusSelect">
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-sm btn-primary" id="confirmStatusBtn">Update</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REJECT APPOINTMENT MODAL -->
+  <div class="modal fade" id="rejectModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Reject Appointment</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="rejectApptId" />
+          <label class="form-label fw-semibold">Reason for Rejection</label>
+          <select class="form-select" id="rejectReasonSelect" onchange="document.getElementById('customReasonDiv').style.display = this.value === 'Custom reason' ? 'block' : 'none'">
+            <option value="Doctor unavailable">Doctor unavailable</option>
+            <option value="Fully booked">Fully booked</option>
+            <option value="Emergency case">Emergency case</option>
+            <option value="Clinic closed">Clinic closed</option>
+            <option value="Custom reason">Custom reason</option>
+          </select>
+          <div class="mt-2" id="customReasonDiv" style="display:none;">
+            <input type="text" class="form-control form-control-sm" id="customReasonInput" placeholder="Enter custom reason..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-sm btn-danger" id="confirmRejectBtn" onclick="submitRejection()">Reject</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-body text-center p-4">
+          <div class="delete-icon"><i class="bi bi-trash3-fill"></i></div>
+          <h6 class="mt-3">Delete Appointment?</h6>
+          <p class="text-muted small mb-0">This action cannot be undone.</p>
+          <input type="hidden" id="deleteApptId" />
+        </div>
+        <div class="modal-footer justify-content-center border-0 pt-0">
+          <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-sm btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PATIENT MODAL ── -->
+  <div class="modal fade" id="patientModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="patientModalTitle">Add Patient Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="patientForm">
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label">Full Name *</label><input type="text" class="form-control" id="ptName" required/></div>
+              <div class="col-md-6"><label class="form-label">Phone Number *</label><input type="text" class="form-control" id="ptPhone" required/></div>
+              <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" id="ptEmail"/></div>
+              <div class="col-md-3"><label class="form-label">Age</label><input type="number" class="form-control" id="ptAge" min="1" max="120"/></div>
+              <div class="col-md-3"><label class="form-label">Gender</label>
+                <select class="form-select" id="ptGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select>
+              </div>
+              <div class="col-12"><label class="form-label">Address</label><input type="text" class="form-control" id="ptAddress"/></div>
+              <div class="col-12"><label class="form-label">Current Condition / Diagnosis</label><input type="text" class="form-control" id="ptCondition" placeholder="e.g. Chronic Back Pain, Knee Injury"/></div>
+              <div class="col-12"><label class="form-label">Treatment Plan</label><textarea class="form-control" id="ptTreatment" rows="3" placeholder="Describe the current treatment plan…"></textarea></div>
+              <div class="col-12"><label class="form-label">Medical History <small class="text-muted">(one per line)</small></label><textarea class="form-control" id="ptMedHistory" rows="3" placeholder="Diabetes&#10;Hypertension&#10;Previous surgery…"></textarea></div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" id="savePatientBtn" onclick="savePatient()"><i class="bi bi-floppy-fill me-1"></i>Save Patient</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PATIENT DETAIL MODAL ── -->
+  <div class="modal fade" id="patientDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-person-lines-fill me-2"></i>Patient Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="patientDetailBody"></div>
+        <div class="modal-footer" id="patientDetailFooter"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RECOVERY MODAL ── -->
+  <div class="modal fade" id="recoveryModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recoveryModalLabel">Update Recovery Data</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="recoveryPatientId"/>
+          <div class="row g-3">
+            <div class="col-6"><label class="form-label">Pain Before (0–10)</label><input type="number" class="form-control" id="recPainBefore" min="0" max="10"/></div>
+            <div class="col-6"><label class="form-label">Pain Current (0–10)</label><input type="number" class="form-control" id="recPainCurrent" min="0" max="10"/></div>
+            <div class="col-6"><label class="form-label">Mobility Before (%)</label><input type="number" class="form-control" id="recMobBefore" min="0" max="100"/></div>
+            <div class="col-6"><label class="form-label">Mobility Current (%)</label><input type="number" class="form-control" id="recMobCurrent" min="0" max="100"/></div>
+            <div class="col-6"><label class="form-label">Sessions Completed</label><input type="number" class="form-control" id="recSessions" min="0"/></div>
+            <div class="col-6"><label class="form-label">Total Sessions</label><input type="number" class="form-control" id="recTotalSessions" min="1"/></div>
+            <div class="col-12"><label class="form-label">Exercise Completion (%)</label><input type="number" class="form-control" id="recExCompletion" min="0" max="100"/></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" onclick="saveRecovery()"><i class="bi bi-graph-up-arrow me-1"></i>Save Recovery</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── NOTE MODAL ── -->
+  <div class="modal fade" id="noteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="noteModalLabel">Add Doctor Note</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="notePatientId"/>
+          <label class="form-label">Note</label>
+          <textarea class="form-control" id="noteText" rows="4" placeholder="Enter clinical note…"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" onclick="saveNote()"><i class="bi bi-journal-plus me-1"></i>Save Note</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PRESCRIPTION MODAL ── -->
+  <div class="modal fade" id="rxModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="rxModalTitle">New Prescription</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="rxForm">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6"><label class="form-label">Patient *</label><select class="form-select" id="rxPatientSelect"><option value="">Loading…</option></select></div>
+              <div class="col-md-6"><label class="form-label">Doctor Name</label><input type="text" class="form-control" id="rxDoctor" value="Dr. M.A. Rafiq"/></div>
+              <div class="col-12"><label class="form-label">Treatment Goals</label><input type="text" class="form-control" id="rxGoalsInput" placeholder="e.g. Reduce pain, improve mobility"/></div>
+              <div class="col-md-6"><label class="form-label">Start Date</label><input type="date" class="form-control" id="rxStartDate"/></div>
+              <div class="col-md-6"><label class="form-label">End Date</label><input type="date" class="form-control" id="rxEndDate"/></div>
+              <div class="col-12"><label class="form-label">General Notes</label><textarea class="form-control" id="rxNotes" rows="2" placeholder="Any additional notes…"></textarea></div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="mb-0"><i class="bi bi-person-arms-up me-2"></i>Exercises</h6>
+              <button type="button" class="btn btn-sm btn-outline-primary" onclick="addExerciseRow()"><i class="bi bi-plus-lg me-1"></i>Add Exercise</button>
+            </div>
+            <div id="rxExerciseRows"></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" id="saveRxBtn" onclick="saveRx()"><i class="bi bi-floppy-fill me-1"></i>Save Prescription</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PRESCRIPTION DETAIL MODAL ── -->
+  <div class="modal fade" id="rxDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-prescription2 me-2"></i>Prescription Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="rxDetailBody"></div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ── Auth guard: check session before loading dashboard ──
+    (async () => {
+      try {
+        const res = await fetch('/api/admin/check', { credentials: 'same-origin' });
+        if (!res.ok) { window.location.href = '/admin-login'; return; }
+        const data = await res.json();
+        if (!data.authenticated) { window.location.href = '/admin-login'; return; }
+        // Show email in sidebar
+        const el = document.getElementById('adminEmailDisplay');
+        if (el && data.email) el.textContent = data.email;
+      } catch { window.location.href = '/admin-login'; }
+    })();
+
+    // ── Logout handler ───────────────────────────────────
+    async function doLogout() {
+      await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+      window.location.href = '/admin-login';
+    }
+    document.getElementById('topbarLogoutBtn')?.addEventListener('click', doLogout);
+    document.getElementById('sidebarLogoutBtn')?.addEventListener('click', doLogout);
+  </script>
+  <script src="js/admin.js"></script>
+  <script src="js/patients.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/prescriptions.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

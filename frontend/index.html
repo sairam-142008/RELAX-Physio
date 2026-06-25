@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="RELAX Physiotherapy Centre – Expert physiotherapy by Dr. M.A. Rafiq & Dr. Shahid Ali in Bhongir, Bibi Nagar, Nalgonda. Back pain, knee pain, paralysis & more."/>
+  <meta name="keywords" content="physiotherapy Bhongir, physiotherapy Bibi Nagar, Dr Rafiq, Dr Shahid Ali, back pain, knee pain, paralysis, Nalgonda physiotherapist"/>
+  <title>RELAX Physiotherapy Centre | Dr. M.A. Rafiq & Dr. Shahid Ali | Bhongir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+      <div class="brand-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+      <div>
+        <span class="brand-name">RELAX</span>
+        <span class="brand-sub">Physiotherapy Centre</span>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#home" data-i18n="nav.home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav.about">About Us</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="offeringsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="nav.offerings">
+            Our Offerings
+          </a>
+          <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="offeringsDropdown">
+            <li><a class="dropdown-item" href="#services" data-i18n="nav.services">Services Offered</a></li>
+            <li><a class="dropdown-item" href="#therapies" data-i18n="nav.therapies">Therapies Offered</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials" data-i18n="nav.reviews">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+        <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
+          <div class="lang-switcher-nav me-1">
+            <button class="lang-btn active" data-lang="en" onclick="applyLanguage('en')">EN</button>
+            <button class="lang-btn" data-lang="te" onclick="applyLanguage('te')">తె</button>
+            <button class="lang-btn" data-lang="hi" onclick="applyLanguage('hi')">हि</button>
+          </div>
+          <a class="btn btn-book-nav" href="#appointment" data-i18n="nav.book">Book Appointment</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════ -->
+<section id="home" class="hero-section">
+  <div class="hero-bg-pattern"></div>
+  <div class="container hero-content">
+    <div class="row align-items-center min-vh-100">
+      <div class="col-lg-6 hero-text" data-aos="fade-right">
+        <div class="hero-badge"><i class="bi bi-patch-check-fill"></i> Trusted Physiotherapy Care</div>
+        <h1 class="hero-title"><span data-i18n="hero.title1">Restore Movement,</span><br><span class="text-accent" data-i18n="hero.title2">Relieve Pain</span></h1>
+        <p class="hero-desc" data-i18n="hero.desc">Expert physiotherapy treatment by <strong>Dr. M.A. Rafiq</strong> &amp; <strong>Dr. Shahid Ali</strong> (B.P.T.) — helping patients in Bhongir, Bibi Nagar &amp; Nalgonda regain strength, mobility and quality of life.</p>
+        <div class="hero-actions d-flex flex-wrap gap-3 mt-4">
+          <a href="#appointment" class="btn btn-primary-custom btn-lg d-flex align-items-center"><i class="bi bi-calendar-check me-2"></i> <span data-i18n="hero.book">Book Appointment</span></a>
+          <div class="d-flex flex-column align-items-center">
+            <a href="tel:9032116391" class="btn btn-outline-custom btn-lg dyn-phone-1-link w-100"><i class="bi bi-telephone-fill"></i> <span data-i18n="hero.call">Call Now</span></a>
+            <small class="mt-1 text-white" style="font-size: 0.8rem; opacity: 0.9;">Free check-up (for first time)</small>
+          </div>
+          <a href="https://wa.me/919032116391" target="_blank" class="btn btn-whatsapp btn-lg dyn-whatsapp-link d-flex align-items-center"><i class="bi bi-whatsapp me-2"></i> <span data-i18n="hero.whatsapp">WhatsApp</span></a>
+        </div>
+        <div class="hero-stats mt-5 d-flex gap-4 flex-wrap">
+          <div class="stat-item"><span class="stat-num">1000+</span><span class="stat-label" data-i18n="stat.patients">Happy Patients</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label" data-i18n="stat.experience">Years Experience</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><span class="stat-num">15+</span><span class="stat-label" data-i18n="stat.treatments">Treatments</span></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 hero-visual d-none d-lg-flex justify-content-center align-items-center" data-aos="fade-left">
+        <div class="hero-card-wrap">
+          <div class="hero-card-main">
+            <div class="hc-icon-ring"><i class="bi bi-heart-pulse-fill"></i></div>
+            <h3>RELAX Physio</h3>
+            <p>Bhongir · Bibi Nagar · Nalgonda</p>
+            <div class="hc-services-grid">
+              <span><i class="bi bi-check-circle-fill"></i> Back Pain</span>
+              <span><i class="bi bi-check-circle-fill"></i> Knee Pain</span>
+              <span><i class="bi bi-check-circle-fill"></i> Paralysis</span>
+              <span><i class="bi bi-check-circle-fill"></i> Neck Pain</span>
+            </div>
+          </div>
+          <div class="hero-card-float hero-card-f1"><i class="bi bi-person-fill-check"></i><span>2 Expert Doctors</span></div>
+          <div class="hero-card-float hero-card-f2"><i class="bi bi-award-fill"></i><span>B.P.T. Certified</span></div>
+          <div class="hero-card-float hero-card-f3"><i class="bi bi-clock-fill"></i><span>Mon–Sun Open</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg"><path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#f0f6ff"/></svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     QUICK INFO BAR
+══════════════════════════════════════════════════════ -->
+<section class="quick-info-bar">
+  <div class="container">
+    <div class="row g-3 justify-content-center">
+      <div class="col-md-4">
+        <div class="qi-card">
+          <i class="bi bi-geo-alt-fill"></i>
+          <div><strong>Our Location</strong>
+            <p><span class="dyn-addr-1">APHB Colony, Bhuvanagiri,</span><br><span class="dyn-addr-2">Telangana 508116</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="qi-card">
+          <i class="bi bi-telephone-fill"></i>
+          <div><strong>Call Us</strong>
+            <p><a href="tel:9032116391" class="dyn-phone-1-link"><span class="dyn-phone-1">9032116391</span></a><br><a href="tel:9966056768" class="dyn-phone-2-link"><span class="dyn-phone-2">9966056768</span></a></p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="qi-card">
+          <i class="bi bi-clock-fill"></i>
+          <div><strong>Working Hours</strong>
+            <p>Monday – Sunday<br>9:00 AM – 9:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     ABOUT  — Two Doctors
+══════════════════════════════════════════════════════ -->
+<section id="about" class="about-section section-pad">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-label" data-i18n="sec.about">About Us</div>
+      <h2 class="section-title">Meet Our <span class="text-accent">Expert Doctors</span></h2>
+      <p class="section-desc">Dedicated physiotherapists committed to your recovery &amp; wellness</p>
+    </div>
+
+    <div class="row g-4 justify-content-center mb-5" id="dyn-doctors-container">
+      <!-- Loaded dynamically from settings -->
+    </div>
+
+    <!-- Clinic highlights -->
+    <div class="row g-3 justify-content-center" data-aos="fade-up">
+      <div class="col-6 col-md-3"><div class="highlight-box"><i class="bi bi-patch-check-fill"></i><span>Evidence-Based Treatment</span></div></div>
+      <div class="col-6 col-md-3"><div class="highlight-box"><i class="bi bi-heart-fill"></i><span>Patient-Centred Care</span></div></div>
+      <div class="col-6 col-md-3"><div class="highlight-box"><i class="bi bi-house-heart-fill"></i><span>Comfortable Environment</span></div></div>
+      <div class="col-6 col-md-3"><div class="highlight-box"><i class="bi bi-stars"></i><span>Advanced Techniques</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     WHY CHOOSE US
+══════════════════════════════════════════════════════ -->
+<section id="why-us" class="why-us-section section-pad">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-label">Our Benefits</div>
+      <h2 class="section-title">Why <span class="text-accent">Choose Us?</span></h2>
+      <p class="section-desc">Start your personalised path to recovery with our expert care. We provide a warm, comfortable, and healing environment designed specifically for you.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-person-badge"></i></div>
+          <p>Highly qualified and experienced physiotherapists</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="60">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-heart-pulse"></i></div>
+          <p>Empathetic, caring, and patient-focused approach</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="120">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-house-heart"></i></div>
+          <p>Calming spaces designed for mental and physical healing</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-brightness-high"></i></div>
+          <p>Warm, energetic, and motivating therapy rooms</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="60">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-building"></i></div>
+          <p>Safe, patient-friendly layout with broad passages</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="120">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-fingerprint"></i></div>
+          <p>Sensory-friendly environment to stimulate recovery</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SERVICES WE OFFER (home page preview)
+══════════════════════════════════════════════════════ -->
+<section id="services" class="services-section section-pad">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-label">Our Services</div>
+      <h2 class="section-title">Services <span class="text-accent">We Offer</span></h2>
+      <p class="section-desc">Expert physiotherapy care tailored to your specific condition and needs</p>
+    </div>
+    <div class="row g-4" id="dyn-services-container">
+      <!-- Loaded dynamically from settings -->
+    </div>
+    <div class="text-center mt-4" data-aos="fade-up">
+      <a href="services.html" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
+        <i class="bi bi-grid me-2"></i>View All Services
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     THERAPY IMAGE CARDS  (5 real photos)
+══════════════════════════════════════════════════════ -->
+<section id="therapies" class="therapies-slider-section section-pad">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-label">Our Facilities</div>
+      <h2 class="section-title" data-i18n="sec.therapies">Advanced Therapy Techniques</h2>
+      <p class="section-desc">State-of-the-art equipment and proven methods for faster recovery</p>
+    </div>
+
+    <div class="swiper therapiesSwiper" data-aos="fade-up">
+      <div class="swiper-wrapper" id="dyn-therapies-container">
+        <!-- Loaded dynamically from settings -->
+      </div>
+      <!-- Add Pagination -->
+      <div class="swiper-pagination"></div>
+      <!-- Add Navigation -->
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Services section has been moved to services.html -->
+
+<!-- ══════════════════════════════════════════════════════
+     APPOINTMENT FORM
+══════════════════════════════════════════════════════ -->
+<section id="appointment" class="appointment-section section-pad">
+  <div class="container">
+    <div class="row justify-content-center align-items-start">
+      <div class="col-lg-9 col-xl-8">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <div class="section-label" style="background:rgba(255,255,255,.15);color:#fff">Get Started</div>
+          <h2 class="section-title" style="color:#fff" data-i18n="sec.appointment">Book an Appointment</h2>
+          <p class="section-desc" style="color:rgba(255,255,255,.75)">Fill in your details and we'll confirm your appointment shortly</p>
+        </div>
+        <div class="appointment-card" data-aos="fade-up">
+          <form id="appointmentForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label"><span data-i18n="form.name">Full Name</span> <span class="req">*</span></label>
+                <div class="input-icon-wrap"><i class="bi bi-person"></i>
+                  <input type="text" class="form-control" id="patientName" placeholder="Your full name" required/>
+                </div>
+                <div class="invalid-feedback">Please enter your full name.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"><span data-i18n="form.phone">Mobile Number</span> <span class="req">*</span></label>
+                <div class="input-icon-wrap"><i class="bi bi-phone"></i>
+                  <input type="tel" class="form-control" id="patientPhone" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" required/>
+                </div>
+                <div class="invalid-feedback">Please enter a valid 10-digit mobile number.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label"><span data-i18n="form.age">Age</span> <span class="req">*</span></label>
+                <div class="input-icon-wrap"><i class="bi bi-calendar3"></i>
+                  <input type="number" class="form-control" id="patientAge" placeholder="Age" min="1" max="120" required/>
+                </div>
+                <div class="invalid-feedback">Please enter age.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"><span data-i18n="form.gender">Gender</span> <span class="req">*</span></label>
+                <select class="form-select" id="patientGender" required>
+                  <option value="">Select</option>
+                  <option data-i18n="form.male">Male</option>
+                  <option data-i18n="form.female">Female</option>
+                  <option data-i18n="form.other">Other</option>
+                </select>
+                <div class="invalid-feedback">Please select gender.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"><span data-i18n="form.treatment">Treatment Required</span> <span class="req">*</span></label>
+                <select class="form-select" id="treatmentRequired" required>
+                  <option value="">Select Treatment</option>
+                  <option>Paralysis</option><option>Polio</option><option>Neck Pain</option>
+                  <option>Back Pain</option><option>Knee Pain (O.A.)</option><option>Facial Palsy</option>
+                  <option>Nerve Injuries</option><option>Parkinson's</option>
+                  <option>Rheumatoid Arthritis</option><option>Cervical Spondylosis</option>
+                  <option>Lumbar Spondylosis</option><option>Fractures</option>
+                  <option>Post Operative Traumatic Cases</option><option>IFT Therapy</option>
+                  <option>Ultrasound Therapy</option><option>Cupping Therapy</option><option>Massage</option><option>Other</option>
+                </select>
+                <div class="invalid-feedback">Please select a treatment.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label d-block"><span data-i18n="form.type">Appointment Mode</span> <span class="req">*</span></label>
+                <div class="mode-selector">
+                  <div class="flex-fill">
+                    <input type="radio" class="mode-card-input" name="appointmentType" id="modeTherapyCentre" value="Therapy Centre" checked required>
+                    <label class="mode-card-label" for="modeTherapyCentre">
+                      <i class="bi bi-building-fill"></i>
+                      <span data-i18n="form.centre">Therapy Centre</span>
+                    </label>
+                  </div>
+                  <div class="flex-fill">
+                    <input type="radio" class="mode-card-input" name="appointmentType" id="modeHomeConsultation" value="Home Consultation" required>
+                    <label class="mode-card-label" for="modeHomeConsultation">
+                      <i class="bi bi-house-heart-fill"></i>
+                      <span data-i18n="form.home">Home Consultation</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label"><span data-i18n="form.date">Preferred Date</span> <span class="req">*</span></label>
+                <input type="date" class="form-control" id="preferredDate" required/>
+                <div class="invalid-feedback">Please select a date.</div>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label"><span data-i18n="form.time">Preferred Time</span> <span class="req">*</span></label>
+                <select class="form-select" id="preferredTime" required disabled>
+                  <option value="">Select Date First</option>
+                </select>
+                <div class="invalid-feedback">Please select a time.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" data-i18n="form.address">Address</label>
+                <div class="input-icon-wrap"><i class="bi bi-geo-alt"></i>
+                  <input type="text" class="form-control" id="patientAddress" placeholder="Your residential address (optional)"/>
+                </div>
+              </div>
+
+              <div class="col-12 mt-2">
+                <div class="fee-details text-center mb-4 p-3 bg-light rounded border">
+                  <span class="me-4"><i class="bi bi-cash-stack text-primary"></i> <strong>Consultation Fee:</strong> ₹<span class="dyn-fee-home">800</span></span>
+                  <span class="me-4"><i class="bi bi-heart-pulse text-accent"></i> <strong>Treatment Fee:</strong> ₹<span class="dyn-fee-centre">400</span></span>
+                  <span class="d-block mt-2"><i class="bi bi-bandaid text-success"></i> <strong>Massage Fee:</strong> ₹<span class="dyn-fee-massage">500 - 2000</span></span>
+                </div>
+                <div class="d-flex flex-wrap gap-3 justify-content-center">
+                  <button type="submit" class="btn btn-primary-custom btn-lg px-5" id="submitBtn">
+                    <i class="bi bi-calendar-check me-2"></i> <span data-i18n="form.submit">Book Appointment</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════════════ -->
+<section id="testimonials" class="testimonials-section section-pad">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-label">Patient Stories</div>
+      <h2 class="section-title" data-i18n="sec.testimonials">What Our Patients Say</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="testimonial-card">
+          <div class="tc-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p>"Dr. Rafiq's treatment helped me recover from severe back pain in just 3 weeks. The personalised exercises were very effective. Highly recommended!"</p>
+          <div class="tc-author"><div class="tc-avatar">RK</div><div><strong>Ravi Kumar</strong><span>Back Pain Patient</span></div></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="testimonial-card tc-featured">
+          <div class="tc-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p>"My mother had facial palsy and we were very worried. After regular sessions with Dr. Shahid Ali, she recovered remarkably. Truly exceptional care!"</p>
+          <div class="tc-author"><div class="tc-avatar">SM</div><div><strong>Sunitha Mahesh</strong><span>Facial Palsy Recovery</span></div></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="160">
+        <div class="testimonial-card">
+          <div class="tc-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+          <p>"I suffered from knee pain for years. The IFT and ultrasound therapy at RELAX Physio was excellent. Pain-free now — truly the best clinic in Bhongir!"</p>
+          <div class="tc-author"><div class="tc-avatar">VR</div><div><strong>Venkat Reddy</strong><span>Knee Pain Patient</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════════════ -->
+<section id="faq" class="faq-section section-pad">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <div class="section-label">Common Questions</div>
+          <h2 class="section-title" data-i18n="sec.faq">Frequently Asked Questions</h2>
+        </div>
+        <div class="accordion faq-accordion" id="faqAccordion" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">What should I bring to my first appointment?</button></h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">Please bring any previous medical reports, X-rays, MRI scans, doctor's referral letters and a list of current medications. Wear comfortable, loose-fitting clothing that allows easy access to the treatment area.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">How many sessions will I need?</button></h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">The number of sessions varies depending on your condition, severity and individual response to treatment. Our doctors will assess your condition and provide a personalised treatment plan during your first visit.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">What therapies do you offer?</button></h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">We offer IFT (Interferential Therapy), Ultrasound Therapy, Vacuum Cupping Therapy, manual therapy, therapeutic exercises, and personalised rehabilitation programmes. Both Dr. Rafiq and Dr. Shahid Ali are trained in advanced electrotherapy techniques.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Is physiotherapy painful?</button></h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Some techniques may cause mild discomfort, but physiotherapy should never be excessively painful. Our therapists always work within your comfort level and adjust treatment based on your feedback. Most patients feel significant relief after just a few sessions.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">What are the clinic's working hours?</button></h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">RELAX Physiotherapy Centre is open Monday through Sunday from 9:00 AM to 9:00 PM. For urgent queries, please call 9032116391 or 9966056768.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     BRANCHES
+══════════════════════════════════════════════════════ -->
+<section id="branches" class="branches-section section-pad">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="section-title text-white">RELAX Physiotherapy <span class="text-accent">Clinics</span></h2>
+      <p class="section-desc" style="color:rgba(255,255,255,.8)">Select your preferred location for Physiotherapy</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Branch 1 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="branch-card">
+          <div class="bc-img-wrap">
+            <img src="images/clinic_room.webp" alt="Bhuvanagiri Clinic" loading="lazy"/>
+          </div>
+          <div class="bc-body">
+            <h4>Bhuvanagiri, Telangana</h4>
+            <div class="bc-rating">
+              <span>4.9</span>
+              <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+            </div>
+            <p class="bc-address"><i class="bi bi-geo-alt-fill text-accent me-2"></i>APHB Colony, Bhuvanagiri, Telangana 508116</p>
+            <p class="bc-desc">Expert physiotherapy for back pain, knee pain, paralysis rehab & more. Visit our main centre in Bhuvanagiri for advanced treatment.</p>
+            <a href="#appointment" class="bc-link">Book Appointment &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <!-- Branch 2 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="branch-card">
+          <div class="bc-img-wrap">
+            <img src="images/home-hero.jpg" alt="Bibi Nagar Clinic" loading="lazy"/>
+          </div>
+          <div class="bc-body">
+            <h4>Bibi Nagar, Telangana</h4>
+            <div class="bc-rating">
+              <span>4.8</span>
+              <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+            </div>
+            <p class="bc-address"><i class="bi bi-geo-alt-fill text-accent me-2"></i>Market Line, Near Vasvi Traders, Bibi Nagar, Telangana 508116</p>
+            <p class="bc-desc">Trusted physiotherapy care now closer to you in Bibi Nagar. Specialised in sports injuries, joint pain, and post-surgery rehab.</p>
+            <a href="#appointment" class="bc-link">Book Appointment &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     CONTACT + MAP
+══════════════════════════════════════════════════════ -->
+<section id="contact" class="contact-section section-pad">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-label">Reach Us</div>
+      <h2 class="section-title" data-i18n="sec.contact">Get In Touch</h2>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="contact-info-card h-100">
+          <h4 class="mb-4">Contact Information</h4>
+          <div class="ci-item"><i class="bi bi-geo-alt-fill"></i><div><strong>Address</strong><p><span class="dyn-addr-1">APHB Colony, Bhuvanagiri,</span><br><span class="dyn-addr-2">Telangana 508116</span></p></div></div>
+          <div class="ci-item"><i class="bi bi-telephone-fill"></i><div><strong>Phone Numbers</strong><p><a href="tel:9032116391" class="dyn-phone-1-link"><span class="dyn-phone-1">9032116391</span></a><br><a href="tel:9966056768" class="dyn-phone-2-link"><span class="dyn-phone-2">9966056768</span></a></p></div></div>
+          <div class="ci-item"><i class="bi bi-envelope-fill"></i><div><strong>Email</strong><p><a href="mailto:marafiq907@gmail.com" class="dyn-email-link"><span class="dyn-email">marafiq907@gmail.com</span></a></p></div></div>
+          <div class="ci-item"><i class="bi bi-clock-fill"></i><div><strong>Hours</strong><p>Mon – Sun: 9:00 AM – 9:00 PM</p></div></div>
+          <div class="ci-actions mt-4 d-flex gap-3 flex-wrap">
+            <a href="tel:9032116391" class="btn btn-primary-custom dyn-phone-1-link"><i class="bi bi-telephone-fill"></i> Call Now</a>
+            <a href="https://wa.me/919032116391" target="_blank" class="btn btn-whatsapp dyn-whatsapp-link"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="map-card h-100">
+          <iframe class="dyn-map-iframe"
+            src="https://maps.google.com/maps?q=APHB%20Colony%2C%20Bhuvanagiri%2C%20Telangana%20508116&output=embed"
+            width="100%" height="100%" style="border:0;min-height:320px;" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="RELAX Physiotherapy Centre, APHB Colony">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand d-flex align-items-center gap-2 mb-3">
+          <div class="brand-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+          <div><span class="brand-name">RELAX</span><span class="brand-sub" style="color:#a0b4c8">Physiotherapy Centre</span></div>
+        </div>
+        <p class="footer-desc">Expert physiotherapy care by Dr. M.A. Rafiq &amp; Dr. Shahid Ali in Bhongir, Bibi Nagar, Nalgonda. Restoring mobility and relieving pain with personalised treatment.</p>
+        <a href="https://wa.me/919032116391" target="_blank" class="btn btn-whatsapp btn-sm mt-2 dyn-whatsapp-link"><i class="bi bi-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h6 class="footer-heading">Quick Links</h6>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#therapies">Therapies</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#appointment">Book Appointment</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <h6 class="footer-heading">Treatments</h6>
+        <ul class="footer-links">
+          <li><a href="#services">Paralysis &amp; Polio</a></li>
+          <li><a href="#services">Neck &amp; Back Pain</a></li>
+          <li><a href="#services">Knee Pain (O.A.)</a></li>
+          <li><a href="#services">Facial Palsy</a></li>
+          <li><a href="#services">Parkinson's</a></li>
+          <li><a href="#therapies">IFT &amp; Ultrasound</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <h6 class="footer-heading">Contact Us</h6>
+        <div class="footer-contact">
+          <p><i class="bi bi-person-badge-fill"></i> Dr. M.A. Rafiq &amp; Dr. Shahid Ali</p>
+          <p><i class="bi bi-telephone-fill"></i> <a href="tel:9032116391" class="dyn-phone-1-link"><span class="dyn-phone-1">9032116391</span></a></p>
+          <p><i class="bi bi-telephone-fill"></i> <a href="tel:9966056768" class="dyn-phone-2-link"><span class="dyn-phone-2">9966056768</span></a></p>
+          <p><i class="bi bi-geo-alt-fill"></i> Bhongir, Bibi Nagar, Dist. Nalgonda</p>
+          <p><i class="bi bi-clock-fill"></i> Mon–Sun: 9 AM – 9 PM</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom mt-5 pt-4">
+      <p>&copy; 2025 RELAX Physiotherapy Centre. All rights reserved. | Dr. M.A. Rafiq &amp; Dr. Shahid Ali, B.P.T.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-actions">
+  <a href="https://wa.me/919032116391" target="_blank" class="fab fab-whatsapp dyn-whatsapp-link" title="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+  <a href="https://www.instagram.com/rafiq.physio.bhongir/" target="_blank" class="fab fab-instagram" title="Follow on Instagram"><i class="bi bi-instagram"></i></a>
+  <a href="tel:9032116391" class="fab fab-call dyn-phone-1-link" title="Call Now"><i class="bi bi-telephone-fill"></i></a>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal fade" id="successModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content success-modal-content">
+      <div class="modal-body text-center p-5">
+        <div class="success-icon-ring"><i class="bi bi-check-circle-fill"></i></div>
+        <h3 class="mt-4">Appointment Requested!</h3>
+        <p>Thank you! Your appointment request is waiting for admin approval. You will receive an email or WhatsApp update shortly.</p>
+        <div class="d-flex gap-3 justify-content-center mt-4">
+          <button class="btn btn-primary-custom" data-bs-dismiss="modal">Done</button>
+          <a href="https://wa.me/919032116391" target="_blank" class="btn btn-whatsapp dyn-whatsapp-link"><i class="bi bi-whatsapp"></i> Follow Up</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Initialize Swiper
+  document.addEventListener("DOMContentLoaded", function() {
+    new Swiper(".therapiesSwiper", {
+      slidesPerView: "auto",
+      centeredSlides: true,
+      spaceBetween: 0,
+      loop: true,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+      },
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+      on: {
+        click: function(swiper, event) {
+          if (swiper.clickedSlide) {
+            swiper.slideTo(swiper.clickedIndex);
+          }
+        }
+      }
+    });
+  });
+</script>
+<script src="js/main.js"></script>
+<script src="js/i18n.js"></script>
+</body>
+</html>

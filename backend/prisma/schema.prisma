@@ -1,0 +1,182 @@
+// ──────────────────────────────────────────────────────────
+// RELAX Physiotherapy Centre — Prisma Schema
+// Database: Neon PostgreSQL
+// ──────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+// ── Enums ────────────────────────────────────────────────
+
+// Enums removed for SQLite compatibility
+
+// ── Admin / Doctor login ─────────────────────────────────
+// Replaces the old hardcoded ADMIN_EMAIL / ADMIN_PASSWORD env-var login.
+// Password is stored as a bcrypt hash; login issues a JWT.
+model Admin {
+  id           String   @id @default(uuid())
+  name         String   @default("Dr. M.A. Rafiq")
+  email        String   @unique
+  passwordHash String
+  isActive     Boolean  @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admins")
+}
+
+// ── Patient ───────────────────────────────────────────────
+model Patient {
+  id                String   @id @default(uuid())
+  name              String
+  phone             String
+  email             String?  @default("")
+  age               Int?
+  gender            String?
+  address           String?  @default("")
+
+  medicalHistory    String @default("[]")
+  currentCondition  String?  @default("")
+  treatmentPlan     String?  @default("")
+
+  // Recovery tracking (was an embedded sub-document in Mongo)
+  painBefore         Int      @default(0)
+  painCurrent        Int      @default(0)
+  mobilityBefore     Int      @default(0)
+  mobilityCurrent    Int      @default(0)
+  sessionsCompleted  Int      @default(0)
+  totalSessions      Int      @default(10)
+  exerciseCompletion Int      @default(0)
+  recoveryUpdatedAt  DateTime @default(now())
+
+  // Shareable patient token (no login needed) — replaces crypto.randomBytes default
+  profileToken      String   @unique @default(uuid())
+
+  isActive          Boolean  @default(true)
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  doctorNotes       DoctorNote[]
+  appointments      Appointment[]
+  alerts            Alert[]
+
+  @@index([phone])
+  @@map("patients")
+}
+
+// Embedded `doctorNotes[]` array in Mongo -> own relational table
+model DoctorNote {
+  id        String   @id @default(uuid())
+  note      String
+  addedBy   String   @default("Dr.")
+  date      DateTime @default(now())
+
+  patientId String
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@map("doctor_notes")
+}
+
+// ── Appointment ───────────────────────────────────────────
+model Appointment {
+  id               String            @id @default(uuid())
+  name             String
+  phone            String
+  email            String?           @default("")
+  age              Int?
+  gender           String?
+  address          String?           @default("")
+  treatment        String
+  appointmentType  String            @default("Therapy Centre")
+  preferredDate    String            // kept as ISO date string "YYYY-MM-DD" to match existing frontend
+  preferredTime    String
+  notes            String?           @default("")
+  status           String            @default("pending")
+  rejectReason     String?           @default("")
+
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  patientId        String?
+  patient          Patient?          @relation(fields: [patientId], references: [id], onDelete: SetNull)
+
+  notifications    Notification[]
+
+  @@map("appointments")
+}
+
+// ── Notification ─────────────────────────────────────────
+// Linked to an Appointment (per requirement) in addition to a generic userId,
+// so both doctor/patient-level and appointment-level notifications are supported.
+model Notification {
+  id            String           @id @default(uuid())
+  userId        String?          // free-form id of the recipient (e.g. Admin.id)
+  type          String
+  message       String
+  read          Boolean          @default(false)
+
+  appointmentId String?
+  appointment   Appointment?     @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@map("notifications")
+}
+
+// ── Alert ─────────────────────────────────────────────────
+// Simplified from the original (which referenced non-existent Doctor /
+// RecoveryPlan models) to attach directly to a Patient.
+model Alert {
+  id        String      @id @default(uuid())
+  alertType String      // e.g. 'fever', 'high-pain', 'medication-missed', 'inactive'
+  message   String
+  status    String      @default("open")
+
+  patientId String
+  patient   Patient     @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@map("alerts")
+}
+
+// ── Settings ──────────────────────────────────────────────
+// Singleton configuration row. Nested arrays (doctors, therapies, services)
+// and nested availability map cleanly to Postgres JSON columns since their
+// shape is admin-editable and doesn't need relational querying.
+model Settings {
+  id                   String   @id @default(uuid())
+
+  primaryPhone         String   @default("9032116391")
+  secondaryPhone       String   @default("9966056768")
+  whatsappNumber       String   @default("919032116391")
+  email                String   @default("marafiq907@gmail.com")
+  addressLine1         String   @default("APHB Colony, Bhuvanagiri,")
+  addressLine2         String   @default("Telangana 508116")
+  mapEmbedUrl          String   @default("https://maps.google.com/maps?q=APHB%20Colony%2C%20Bhuvanagiri%2C%20Telangana%20508116&output=embed")
+  instagramUrl         String   @default("https://www.instagram.com/rafiq.physio.bhongir/")
+
+  homeConsultationFee  Int      @default(800)
+  therapyCentreFee     Int      @default(400)
+  massageFeeRange      String   @default("500 - 2000")
+
+  doctors              String     @default("[]")
+  therapies            String     @default("[]")
+  services             String     @default("[]")
+  availability         String     @default("{}")
+
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@map("settings")
+}

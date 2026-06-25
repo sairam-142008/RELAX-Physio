@@ -1,0 +1,641 @@
+/* ── Patient Dashboard Styles – RELAX Physiotherapy Centre ── */
+:root {
+  --teal:       #0eb8a9;
+  --teal-dark:  #0a9487;
+  --teal-light: #e6faf8;
+  --blue:       #1a5fa8;
+  --green:      #12b76a;
+  --orange:     #f59e0b;
+  --red:        #ef4444;
+  --text:       #1e293b;
+  --muted:      #64748b;
+  --bg:         #f0f7f6;
+  --white:      #ffffff;
+  --border:     #d0ece9;
+  --radius:     16px;
+  --shadow:     0 4px 24px rgba(14,184,169,.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ──────────────────────────────────────── */
+.pd-header {
+  background: linear-gradient(135deg, #0a9487 0%, #1a5fa8 100%);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(10,148,135,.3);
+}
+
+.pd-header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pd-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pd-brand-icon {
+  width: 42px; height: 42px;
+  background: rgba(255,255,255,.2);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.pd-brand-name {
+  display: block;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.pd-brand-sub {
+  display: block;
+  color: rgba(255,255,255,.7);
+  font-size: .72rem;
+}
+
+.pd-pdf-btn {
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.3);
+  color: #fff;
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-size: .85rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 7px;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.pd-pdf-btn:hover { background: rgba(255,255,255,.25); }
+
+/* ── LOADING & ERROR ─────────────────────────────── */
+.pd-loading, .pd-error {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 70vh;
+}
+
+.pd-loading-inner, .pd-error-inner {
+  text-align: center;
+  padding: 40px;
+}
+
+.pd-spinner {
+  width: 48px; height: 48px;
+  border: 4px solid var(--teal-light);
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.pd-error-inner i {
+  font-size: 3rem;
+  color: var(--orange);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.pd-error-inner h2 { font-size: 1.4rem; margin-bottom: 8px; }
+.pd-error-inner p  { color: var(--muted); margin-bottom: 24px; }
+
+.pd-contact-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal); color: #fff;
+  padding: 12px 24px; border-radius: 10px;
+  text-decoration: none; font-weight: 600;
+}
+
+/* ── MAIN LAYOUT ──────────────────────────────────── */
+.pd-main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.pd-section { margin-bottom: 24px; }
+
+/* ── PROFILE CARD ──────────────────────────────────── */
+.pd-profile-card {
+  background: linear-gradient(135deg, #0a9487 0%, #1a5fa8 100%);
+  border-radius: var(--radius);
+  padding: 28px 28px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.pd-avatar {
+  width: 80px; height: 80px;
+  background: rgba(255,255,255,.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  border: 3px solid rgba(255,255,255,.3);
+}
+
+.pd-patient-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.pd-profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pd-chip {
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.3);
+  color: rgba(255,255,255,.95);
+  border-radius: 50px;
+  padding: 4px 14px;
+  font-size: .8rem;
+  font-weight: 500;
+  display: flex; align-items: center; gap: 5px;
+}
+
+.pd-condition {
+  color: rgba(255,255,255,.8);
+  font-size: .9rem;
+  margin: 0;
+}
+
+/* ── GENERAL CARD ─────────────────────────────────── */
+.pd-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.pd-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--teal-light);
+}
+
+.pd-card-header i {
+  font-size: 1.2rem;
+  color: var(--teal);
+}
+
+.pd-card-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+  margin: 0;
+}
+
+.pd-rx-meta {
+  font-size: .8rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.pd-card-body { padding: 24px; }
+
+/* ── RECOVERY GRID ──────────────────────────────────── */
+.pd-recovery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.pd-recovery-item {
+  background: #fafeff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.pd-rec-label {
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* Pain Bars */
+.pd-pain-bars { display: flex; flex-direction: column; gap: 10px; }
+
+.pd-pain-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pd-pain-tag {
+  font-size: .7rem;
+  font-weight: 600;
+  width: 50px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  padding: 2px 6px;
+  text-align: center;
+}
+.pd-pain-tag.before { background: #fee2e2; color: #dc2626; }
+.pd-pain-tag.after  { background: #d4f5e5; color: #059669; }
+
+.pd-pain-track {
+  flex: 1;
+  height: 10px;
+  background: #e8f4f8;
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.pd-pain-fill {
+  height: 100%;
+  border-radius: 50px;
+  transition: width 1.2s cubic-bezier(.4,0,.2,1);
+}
+.pd-pain-fill.before  { background: linear-gradient(90deg, #f87171, #ef4444); }
+.pd-pain-fill.after   { background: linear-gradient(90deg, #34d399, #059669); }
+.pd-pain-fill.mob-before { background: linear-gradient(90deg, #93c5fd, #3b82f6); }
+.pd-pain-fill.mob-after  { background: linear-gradient(90deg, #6ee7b7, #0eb8a9); }
+
+.pd-pain-val {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--text);
+  width: 36px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.pd-improvement {
+  margin-top: 10px;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--green);
+  text-align: center;
+}
+
+/* SVG Circle Progress */
+.pd-sessions-circle, .pd-exercise-ring {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+}
+
+.pd-sessions-circle svg, .pd-exercise-ring svg {
+  width: 100%; height: 100%;
+}
+
+.pd-circle-bg { fill: none; stroke: #e8f4f8; stroke-width: 10; }
+.pd-circle-fg { fill: none; stroke: var(--teal); stroke-width: 10; stroke-linecap: round; transition: stroke-dasharray 1.4s cubic-bezier(.4,0,.2,1); }
+.pd-circle-ex { fill: none; stroke: var(--green); stroke-width: 10; stroke-linecap: round; transition: stroke-dasharray 1.4s cubic-bezier(.4,0,.2,1); }
+
+.pd-circle-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pd-circle-num {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.pd-circle-sub {
+  font-size: .65rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.pd-overall-recovery {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.pd-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--teal-light), #e8f4ff);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 10px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+
+.pd-rec-badge i { color: var(--orange); font-size: 1.2rem; }
+
+/* ── TREATMENT TEXT ─────────────────────────────────── */
+.pd-treatment-text {
+  font-size: .95rem;
+  line-height: 1.7;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+/* ── EXERCISE LIST ──────────────────────────────────── */
+.pd-exercise-list { display: flex; flex-direction: column; gap: 14px; }
+
+.pd-exercise-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow .2s;
+}
+.pd-exercise-item:hover { box-shadow: 0 4px 16px rgba(14,184,169,.12); }
+.pd-exercise-item.completed { border-color: var(--green); }
+
+.pd-ex-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  gap: 12px;
+  background: #fafeff;
+  cursor: pointer;
+}
+
+.pd-ex-check {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all .2s;
+  font-size: .9rem;
+  color: transparent;
+}
+.pd-exercise-item.completed .pd-ex-check {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.pd-ex-name {
+  font-weight: 700;
+  font-size: .95rem;
+  flex: 1;
+  color: var(--text);
+}
+
+.pd-ex-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pd-ex-tag {
+  font-size: .72rem;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-weight: 600;
+}
+
+.pd-ex-body {
+  padding: 0 18px 16px;
+  display: none;
+}
+.pd-ex-body.open { display: block; }
+
+.pd-ex-instruction {
+  font-size: .88rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+
+.pd-ex-notes {
+  margin-top: 8px;
+  font-size: .82rem;
+  color: var(--blue);
+  font-style: italic;
+}
+
+/* ── DOCTOR NOTES TIMELINE ──────────────────────────── */
+.pd-notes-timeline { display: flex; flex-direction: column; gap: 0; }
+
+.pd-note-item {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 20px;
+  position: relative;
+}
+
+.pd-note-item::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 36px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+.pd-note-item:last-child::before { display: none; }
+
+.pd-note-dot {
+  width: 36px; height: 36px;
+  background: var(--teal-light);
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--teal);
+  font-size: .9rem;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.pd-note-content { flex: 1; }
+
+.pd-note-date {
+  font-size: .73rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 4px;
+}
+
+.pd-note-text {
+  font-size: .9rem;
+  color: var(--text);
+  line-height: 1.6;
+  background: var(--teal-light);
+  border-radius: 0 12px 12px 12px;
+  padding: 10px 14px;
+}
+
+.pd-note-by {
+  font-size: .75rem;
+  color: var(--teal-dark);
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* ── APPOINTMENT LIST ───────────────────────────────── */
+.pd-appt-list { display: flex; flex-direction: column; gap: 10px; }
+
+.pd-appt-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #fafeff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.pd-appt-date {
+  background: var(--teal);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: center;
+  min-width: 60px;
+  flex-shrink: 0;
+}
+.pd-appt-date .day  { font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.pd-appt-date .mon  { font-size: .65rem; text-transform: uppercase; opacity: .85; }
+
+.pd-appt-info { flex: 1; }
+.pd-appt-treatment { font-weight: 600; font-size: .9rem; }
+.pd-appt-time { font-size: .78rem; color: var(--muted); }
+
+.pd-appt-status {
+  font-size: .72rem; font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+.pd-appt-status.confirmed { background: #d4f5e5; color: #059669; }
+.pd-appt-status.completed { background: #dbeafe; color: var(--blue); }
+.pd-appt-status.pending   { background: #fef3c7; color: #d97706; }
+.pd-appt-status.cancelled { background: #fee2e2; color: #dc2626; }
+
+/* ── CLINIC CARD ───────────────────────────────────── */
+.pd-clinic-card {
+  background: linear-gradient(135deg, #f0fffe 0%, #eef4ff 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pd-clinic-icon {
+  width: 56px; height: 56px;
+  background: var(--teal);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.pd-clinic-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.pd-clinic-card p {
+  font-size: .82rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.pd-clinic-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pd-clinic-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity .2s;
+}
+.pd-clinic-btn.call      { background: var(--blue); color: #fff; }
+.pd-clinic-btn.whatsapp  { background: #25d366; color: #fff; }
+.pd-clinic-btn:hover { opacity: .88; }
+
+/* ── EMPTY STATE ────────────────────────────────────── */
+.pd-empty {
+  color: var(--muted);
+  font-size: .9rem;
+  text-align: center;
+  padding: 16px;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 640px) {
+  .pd-profile-card { flex-direction: column; text-align: center; }
+  .pd-profile-chips { justify-content: center; }
+  .pd-recovery-grid { grid-template-columns: 1fr; }
+  .pd-clinic-card   { flex-direction: column; }
+  .pd-clinic-actions { margin-left: 0; width: 100%; }
+  .pd-clinic-btn { flex: 1; justify-content: center; }
+  .pd-header-inner { flex-wrap: wrap; }
+}
+
+/* ── PDF-only styles (injected at print time) ─────── */
+@media print {
+  .pd-header, .pd-pdf-btn, .pd-clinic-actions { display: none !important; }
+  .pd-main { padding: 0; }
+  .pd-card { box-shadow: none; border: 1px solid #ddd; }
+}

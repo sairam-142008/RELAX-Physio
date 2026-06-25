@@ -1,0 +1,19 @@
+# Backend
+backend/node_modules/
+backend/.env
+backend/.env.local
+backend/.env.production
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+
+# Frontend (no build step currently, but future-proof)
+frontend/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
